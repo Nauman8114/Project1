@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blooming Lily Flower</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0b0c10;
+    }
+
+    svg {
+      width: 350px;
+      height: 350px;
+      filter: drop-shadow(0 0 18px rgba(255, 105, 180, 0.5));
+    }
+
+    .petal {
+      transform-origin: 200px 200px;
+      animation: bloom 2.5s ease-out forwards;
+    }
+
+    .stamen {
+      transform-origin: 200px 200px;
+      animation: pulse 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes bloom {
+      0% {
+        transform: scale(0.2) rotate(var(--angle));
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) rotate(var(--angle));
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+<svg viewBox="0 0 400 400">
+  <defs>
+    <!-- Petal Gradient -->
+    <radialGradient id="lilyGrad" cx="50%" cy="85%" r="85%">
+      <stop offset="0%" stop-color="#ffe6f0" />
+      <stop offset="45%" stop-color="#ff66a3" />
+      <stop offset="100%" stop-color="#99004d" />
+    </radialGradient>
+
+    <!-- Single Lily Petal Shape -->
+    <g id="petal-shape">
+      <path d="M 200,200 C 165,145 160,65 200,20 C 240,65 235,145 200,200 Z" fill="url(#lilyGrad)" />
+      <!-- Center Vein -->
+      <path d="M 200,195 L 200,45" stroke="#ffd6e7" stroke-width="1.5" opacity="0.6" />
+      <!-- Lily Spots -->
+      <circle cx="194" cy="145" r="2" fill="#4d0026" opacity="0.7" />
+      <circle cx="206" cy="140" r="2.2" fill="#4d0026" opacity="0.7" />
+      <circle cx="197" cy="125" r="1.8" fill="#4d0026" opacity="0.7" />
+      <circle cx="204" cy="115" r="1.5" fill="#4d0026" opacity="0.7" />
+    </g>
+  </defs>
+
+  <!-- Back 3 Petals -->
+  <use href="#petal-shape" class="petal" style="--angle: 60deg;" />
+  <use href="#petal-shape" class="petal" style="--angle: 180deg;" />
+  <use href="#petal-shape" class="petal" style="--angle: 300deg;" />
+
+  <!-- Front 3 Petals -->
+  <use href="#petal-shape" class="petal" style="--angle: 0deg;" />
+  <use href="#petal-shape" class="petal" style="--angle: 120deg;" />
+  <use href="#petal-shape" class="petal" style="--angle: 240deg;" />
+
+  <!-- Stamens & Center -->
+  <g class="stamen">
+    <path d="M 200,200 Q 180,150 175,135" stroke="#d4ff80" stroke-width="2" fill="none" />
+    <ellipse cx="174" cy="133" rx="5" ry="2.5" transform="rotate(-30 174 133)" fill="#ffaa00" />
+
+    <path d="M 200,200 Q 220,150 225,135" stroke="#d4ff80" stroke-width="2" fill="none" />
+    <ellipse cx="226" cy="133" rx="5" ry="2.5" transform="rotate(30 226 133)" fill="#ffaa00" />
+
+    <path d="M 200,200 Q 170,220 155,230" stroke="#d4ff80" stroke-width="2" fill="none" />
+    <ellipse cx="153" cy="231" rx="5" ry="2.5" transform="rotate(40 153 231)" fill="#ffaa00" />
+
+    <path d="M 200,200 Q 230,220 245,230" stroke="#d4ff80" stroke-width="2" fill="none" />
+    <ellipse cx="247" cy="231" rx="5" ry="2.5" transform="rotate(-40 247 231)" fill="#ffaa00" />
+
+    <!-- Center Pistil -->
+    <circle cx="200" cy="200" r="6" fill="#99e600" />
+  </g>
+</svg>
+
+</body>
+</html>
